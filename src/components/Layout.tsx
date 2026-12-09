@@ -198,7 +198,7 @@ export default function Layout() {
       {!isSekora && (
         <>
           <header className="lp-header is-light">
-            <Link to="/" className="lp-logo" aria-label="Wall of Creation — home">
+            <Link to="/" className="lp-logo" aria-label="Wall of Creation home">
               <LogoFull {...LIGHT} />
             </Link>
           </header>
@@ -217,7 +217,7 @@ export default function Layout() {
           {/* ── Full-screen menu ── */}
           <div id="lp-menu" className={`lp-menu${menuOpen ? ' is-open' : ''}`} aria-hidden={!menuOpen}>
             <div className="lp-menu__top">
-              <Link to="/" className="lp-logo lp-logo--menu" onClick={close} aria-label="Wall of Creation — home">
+              <Link to="/" className="lp-logo lp-logo--menu" onClick={close} aria-label="Wall of Creation home">
                 <LogoFull {...LIGHT} />
               </Link>
             </div>
@@ -314,7 +314,7 @@ export default function Layout() {
                       <li><Link to="/about">About</Link></li>
                       <li><Link to="/contact">Contact</Link></li>
                     </ul>
-                    <Link to="/" aria-label="Wall of Creation — home"><LogoFull {...LIGHT} /></Link>
+                    <Link to="/" aria-label="Wall of Creation home"><LogoFull {...LIGHT} /></Link>
                   </div>
                   <div className="lp-footer__rule" />
                   <div className="lp-footer__info">

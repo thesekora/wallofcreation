@@ -93,7 +93,9 @@
 .wc-door--building { --accent: #D9A46A; cursor: default; background: #0b2c27; }
 .wc-door--building:hover, .wc-door--building:focus-visible { flex: 1; border-radius: 400px 400px 6px 6px; }
 .wc-door--building:hover img { transform: none; }
-.wc-door--building img { filter: brightness(0.82) saturate(0.9); }
+/* Second door: work is under way, shown dimmed and in greyscale. Third door: still on paper, a blueprint. */
+.wc-door--construction img { filter: grayscale(1) brightness(0.8); opacity: 0.42; }
+.wc-door--planning img { opacity: 0.9; }
 .wc-door__tag { display: inline-block; margin-bottom: 14px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 .wc-door__body p { margin: 10px 0 0; padding-top: 12px; border-top: 3px solid var(--accent); display: inline-block; font-size: 15px; }
 
@@ -137,7 +139,7 @@
 .wc-wallrow__body { position: relative; padding-bottom: 70px; }
 .wc-wallrow--building { height: 72svh; min-height: 480px; }
 .wc-wallrow--building > div { position: relative; display: flex; align-items: flex-end; height: 100%; overflow: hidden; color: #fff; }
-.wc-wallrow--building .wc-wallrow__img img { object-position: 50% 30%; }
+.wc-wallrow--building .wc-wallrow__img img { object-position: 50% 30%; filter: grayscale(1) brightness(0.8); opacity: 0.45; }
 .wc-wallrow--building .wc-wallrow__body > span { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
 .wc-wallrow--building h2 { max-width: 12em; font-size: clamp(36px, 4.6vw, 80px); }
 .wc-wallrow--building p { margin-bottom: 0; }

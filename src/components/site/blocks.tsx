@@ -18,7 +18,7 @@ export function scrollToId(id: string) {
 export function Arrow() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M4 12h15M13 5.5 19.5 12 13 18.5" />
+      <path d="M3.4 12h16M12.9 5.5 19.4 12l-6.5 6.5" />
     </svg>
   )
 }
@@ -128,11 +128,11 @@ export function WallDoors({ exclude, heading = 'h3' }: { exclude?: string; headi
         </Link>
       ))}
       {BUILDING_WALLS.map((b) => (
-        <div key={b.image} className="wc-door wc-door--building">
+        <div key={b.image} className={`wc-door wc-door--building wc-door--${b.stage}`}>
           <img src={b.image} alt={b.alt} loading="lazy" />
           <div className="wc-door__body">
-            <span className="wc-door__tag">Under construction</span>
-            <H>Being built</H>
+            <span className="wc-door__tag">{b.tag}</span>
+            <H>{b.title}</H>
             <p>A new Wall is on its way.</p>
           </div>
         </div>

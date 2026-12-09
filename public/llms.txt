@@ -1,25 +1,25 @@
 # Wall of Creation
 
-> Wall of Creation is a design, marketing and technology company based in India, working with clients worldwide, and the mother company of specialized businesses called Walls. Tagline: "One wall. Many possibilities."
+> Wall of Creation is a design, marketing and technology company based in India, working with clients worldwide, and the company behind specialized businesses called Walls. Tagline: "One wall. Many possibilities."
 
 ## Services
 
 - [Design](https://wallofcreation.com/services/design): brand identity, UI/UX design, visual systems, motion and animation.
 - [Marketing](https://wallofcreation.com/services/marketing): growth strategy, content, SEO and search marketing, social media, analytics.
-- [Events](https://wallofcreation.com/services/events): concept and planning, event design and branding, production and on-ground management.
-- [Web development](https://wallofcreation.com/services/web-development): websites, web applications, performance and search-ready builds.
+- [Events](https://wallofcreation.com/services/events): concept and planning, event design and branding, production and event day management.
+- [Web development](https://wallofcreation.com/services/web-development): websites, web applications, performance and SEO foundations.
 - [Product development](https://wallofcreation.com/services/product-development): product strategy, design and prototyping, build and launch.
 - [Finance](https://wallofcreation.com/walls/finance): accounting, tax and compliance support and CFO advisory.
 - [IT services](https://wallofcreation.com/services/it-services): custom software, cloud and DevOps, API integration, cybersecurity.
 
 ## The Walls
 
-- [Wall of Finance](https://wallofcreation.com/walls/finance): bookkeeping, reconciliations and month-end close; indirect tax, income tax, withholding tax and compliance support; virtual CFO, management reporting and forecasting. It does not provide fundraising services, lend money, sell insurance or manage investments.
+- [Wall of Finance](https://wallofcreation.com/walls/finance): bookkeeping, reconciliations and month end close; indirect tax, income tax, withholding tax and compliance support; virtual CFO, management reporting and forecasting. It does not provide fundraising services, lend money, sell insurance or manage investments.
 More Walls are being built and will be announced when they open.
 
 ## Also part of Wall of Creation
 
-- [Sekora](https://wallofcreation.com/sekora): manufacturing division; premium workspace essentials 3D-printed in plant-based PLA in India. Store: https://thesekora.com
+- [Sekora](https://wallofcreation.com/sekora): manufacturing division; premium workspace essentials 3D printed in PLA made from plants in India. Store: https://thesekora.com
 
 ## Company
 

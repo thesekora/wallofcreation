@@ -13,7 +13,7 @@ export const PILLARS = [
     items: [
       { name: "Bookkeeping", text: "Sales, purchases and expenses recorded and kept current." },
       { name: "Reconciliations", text: "Bank, customer and vendor balances checked and matched." },
-      { name: "Month-end close", text: "Profit and loss, balance sheet and cash position on a set date." },
+      { name: "Month end close", text: "Profit and loss, balance sheet and cash position on a set date." },
       { name: "Accounting software setup", text: "Your tools set up and connected, so less is typed twice." },
     ],
     image: "/img/v2/fin-accounting.webp",
@@ -65,7 +65,7 @@ export const FINANCE_FAQ: Faq[] = [
   },
   {
     q: "What services does Wall of Finance offer?",
-    a: "Bookkeeping, reconciliations and month-end close; indirect tax, income tax, withholding tax and compliance support; and virtual CFO, management reporting and forecasting.",
+    a: "Bookkeeping, reconciliations and month end close; indirect tax, income tax, withholding tax and compliance support; and virtual CFO, management reporting and forecasting.",
   },
   {
     q: "Who is Wall of Finance for?",
@@ -77,7 +77,7 @@ export const FINANCE_FAQ: Faq[] = [
   },
   {
     q: "What is a virtual CFO?",
-    a: "A virtual CFO is a finance leader you engage part-time or on retainer to handle planning, reporting and cash flow, without hiring a full-time CFO.",
+    a: "A virtual CFO is a finance leader you engage part time or on retainer to handle planning, reporting and cash flow, without hiring a full time CFO.",
   },
   {
     q: "Do you help with fundraising, loans, insurance or investments?",

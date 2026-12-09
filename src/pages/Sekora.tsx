@@ -11,36 +11,36 @@ import { useSeo, SITE_URL } from '@/lib/seo'
 
 const OFFERINGS = [
   { num: '01', title: 'Corporate Gifting', line: 'Branded desk kits, produced in batches' },
-  { num: '02', title: 'White-Label', line: 'Your brand on the Sekora product line' },
-  { num: '03', title: 'Rapid Prototyping', line: 'Low-volume printing, samples in days' },
-  { num: '04', title: 'Sustainable Parts', line: 'Lower-carbon components in plant-based PLA' },
+  { num: '02', title: 'White Label', line: 'Your brand on the Sekora product line' },
+  { num: '03', title: 'Rapid Prototyping', line: 'Small batch printing, samples in days' },
+  { num: '04', title: 'Sustainable Parts', line: 'Components with a smaller carbon footprint, in PLA made from plants' },
 ]
 
 const NUMBERS = [
   { value: '60%', label: 'Lower carbon' },
-  { value: '6+', label: 'Months stress-tested' },
+  { value: '6+', label: 'Months of stress testing' },
   { value: '4.9★', label: 'Average product rating' },
 ]
 
 const STEPS = [
   { num: '01', title: 'Brief', line: 'Volume, use case, brand specs.' },
-  { num: '02', title: 'Spec', line: 'Material, finish, tolerance — locked.' },
+  { num: '02', title: 'Spec', line: 'Material, finish and tolerance, locked.' },
   { num: '03', title: 'Sample', line: 'A physical sample, before production.' },
   { num: '04', title: 'Ship', line: 'Printed, packed, on your timeline.' },
 ]
 
-const STRIP = ['Plant-based PLA', 'In-house printing', 'Made in India', 'Designed for order']
+const STRIP = ['PLA made from plants', 'Our own printing', 'Made in India', 'Designed for order']
 
 type EnquiryData = { name: string; email: string; company: string; volume: string; message: string }
 const EMPTY: EnquiryData = { name: '', email: '', company: '', volume: '', message: '' }
-const VOLUMES = ['1–50', '51–250', '251–1,000', '1,000+']
+const VOLUMES = ['1 to 50', '51 to 250', '251 to 1,000', '1,000+']
 
 export default function Sekora() {
   useSeo({
     raw: true,
-    title: 'Sekora for Business — Corporate Gifting & Prototyping',
+    title: 'Sekora for Business: Corporate Gifting & Prototyping',
     description:
-      'Sekora, the manufacturing division of Wall of Creation, 3D-prints premium desk essentials in plant-based PLA. Order in bulk for corporate gifting, white-label products and rapid prototyping.',
+      'Sekora, the manufacturing division of Wall of Creation, prints premium desk essentials in 3D using PLA made from plants. Order in bulk for corporate gifting, white label products and rapid prototyping.',
     path: '/sekora',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -54,7 +54,7 @@ export default function Sekora() {
         name: 'Sekora',
         url: 'https://thesekora.com',
         slogan: 'Designed for order',
-        description: 'Premium workspace essentials, 3D-printed in plant-based PLA in India.',
+        description: 'Premium workspace essentials, 3D printed in PLA made from plants, in India.',
         parentOrganization: { '@id': `${SITE_URL}/#organization` },
       },
     },
@@ -105,7 +105,7 @@ export default function Sekora() {
           <p className="sk-eyebrow fade-anim" data-delay="0.6">For business</p>
           <img className="sk-hero__mark fade-anim" data-delay="0.7" src="/sekora/mark.svg" alt="" />
           <h1 className="sk-hero__word char-anim" data-delay="0.8" data-translatey="40" data-stagger="0.06">SEKORA</h1>
-          <p className="sk-sr">Sekora for Business: corporate gifting, white-label products, rapid prototyping and sustainable plant-based PLA components, from Wall of Creation.</p>
+          <p className="sk-sr">Sekora for Business: corporate gifting, white label products, rapid prototyping and sustainable PLA components made from plants, from Wall of Creation.</p>
           <p className="sk-hero__tag fade-anim" data-delay="1.2">Designed for order</p>
           <div className="sk-hero__cta fade-anim" data-delay="1.4">
             <Link to="/sekora#sk-enquire" className="sk-btn sk-btn--solid">Request a quote</Link>
@@ -135,7 +135,7 @@ export default function Sekora() {
                   <span className="sk-row__num">{o.num}</span>
                   <span className="sk-row__title">{o.title}</span>
                   <span className="sk-row__line">{o.line}</span>
-                  <span className="sk-row__go" aria-hidden="true">↗</span>
+                  <span className="sk-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></span>
                 </Link>
               </li>
             ))}
@@ -207,9 +207,9 @@ function Enquiry() {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setSent(true)
-    const subject = encodeURIComponent(`Sekora business inquiry — ${data.company || data.name}`)
+    const subject = encodeURIComponent(`Sekora business inquiry: ${data.company || data.name}`)
     const body = encodeURIComponent(
-      `Name: ${data.name}\nWork email: ${data.email}\nCompany: ${data.company || '—'}\nEstimated volume: ${data.volume || '—'}\n\nWhat they need:\n${data.message || '—'}`,
+      `Name: ${data.name}\nWork email: ${data.email}\nCompany: ${data.company || 'Not given'}\nEstimated volume: ${data.volume || 'Not given'}\n\nWhat they need:\n${data.message || 'Not given'}`,
     )
     window.location.href = `mailto:hello@wallofcreation.com?subject=${subject}&body=${body}`
   }
@@ -220,7 +220,7 @@ function Enquiry() {
         <h2 className="sk-h sk-h--xl fade-anim">Let’s print <br /><span className="o">something.</span></h2>
 
         {sent ? (
-          <p className="sk-sent fade-anim">Your email app should be open — hit send and we’ll be in touch. ✓</p>
+          <p className="sk-sent fade-anim">Your email app should be open. Hit send and we’ll be in touch. ✓</p>
         ) : (
           <form className="sk-form fade-anim" onSubmit={submit}>
             <label><span>Name</span><input required value={data.name} onChange={set('name')} placeholder="Your name" /></label>

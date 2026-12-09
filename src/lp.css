@@ -108,9 +108,10 @@ html, body { background: #ffffff; color: #0b1616; }
 .hs-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .hs-hero__scroll { display: inline-flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
 .hs-hero__scroll i, .lp-arrowlink i {
-  width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; font-style: normal; font-size: 13px; line-height: 1; transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), background 0.3s;
+  width: 30px; height: 30px; flex: none; border-radius: 50%; display: inline-grid; place-items: center; font-style: normal; font-size: 13px; line-height: 1; transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), background 0.3s;
 }
-.hs-hero__scroll i { border: 1px solid rgba(255, 255, 255, 0.85); width: 32px; height: 32px; }
+.hs-hero__scroll i { border: 1px solid rgba(255, 255, 255, 0.85); width: 32px; height: 32px; box-sizing: border-box; }
+.hs-hero__scroll i svg, .lp-arrowlink i svg { display: block; width: 16px; height: 16px; }
 .hs-hero__scroll:hover i { transform: translateX(5px); background: rgba(255, 255, 255, 0.15); }
 .hs-hero__body { position: absolute; left: 47px; right: 47px; bottom: 40px; }
 .hs-hero__eyebrow { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #eadbc8; }

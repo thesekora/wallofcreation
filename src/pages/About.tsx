@@ -2,7 +2,7 @@ import { Answer, Btn, CtaBand, FaqList, Hero, pad2, WallDoors } from '@/componen
 import { useSeo, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo'
 
 const ROLE = [
-  { title: 'Vision', text: 'We set the long-term direction every Wall builds toward.', bg: '#123B3A', fg: '#FFFFFF' },
+  { title: 'Vision', text: 'We set the direction every Wall builds toward.', bg: '#123B3A', fg: '#FFFFFF' },
   { title: 'Foundation', text: 'We provide the philosophy, standards and shared technology each Wall can build on.', bg: '#B5502E', fg: '#FFFFFF' },
   { title: 'Ecosystem', text: 'We introduce new Walls over time, each with its own name and purpose.', bg: '#EADBC8', fg: '#061919' },
   { title: 'Independence', text: 'Every Wall runs with its own expertise and identity, so it can grow at its own pace.', bg: '#5F756A', fg: '#FFFFFF' },
@@ -11,7 +11,7 @@ const ROLE = [
 const FAQ = [
   {
     q: 'What is Wall of Creation?',
-    a: 'Wall of Creation is a design, marketing and technology company based in India, and the mother company of a growing ecosystem of specialized businesses called Walls.',
+    a: 'Wall of Creation is a design, marketing and technology company based in India, and the company behind a growing ecosystem of specialized businesses called Walls.',
   },
   {
     q: 'What services does Wall of Creation offer?',
@@ -19,7 +19,7 @@ const FAQ = [
   },
   {
     q: 'Which Walls are open today?',
-    a: 'Wall of Finance is open today, and more Walls are being built. Sekora, our workspace-essentials and 3D-printing division, is also part of Wall of Creation.',
+    a: 'Wall of Finance is open today, and more Walls are being built. Sekora, our workspace essentials and 3D printing division, is also part of Wall of Creation.',
   },
   {
     q: 'Do you work with clients outside India?',
@@ -35,7 +35,7 @@ export default function About() {
   useSeo({
     title: 'About Wall of Creation: One Company, Many Walls',
     description:
-      'Wall of Creation is a design, marketing and technology company in India and the mother company of the Walls, starting with Wall of Finance.',
+      'Wall of Creation is a design, marketing and technology company in India and the company behind the Walls, starting with Wall of Finance.',
     path: '/about',
     image: '/img/v2/about.webp',
     jsonLd: [webPageLd('/about', 'About Wall of Creation', 'AboutPage'), breadcrumbLd([{ name: 'About', path: '/about' }]), faqLd(FAQ)],
@@ -54,7 +54,7 @@ export default function About() {
 
       <Answer
         question="What is Wall of Creation?"
-        answer="A design, marketing and technology company based in India, and the mother company of an ecosystem of specialized Walls. We do our own client work and give each Wall the foundation to grow."
+        answer="A design, marketing and technology company based in India, and the company behind an ecosystem of specialized Walls. We do our own client work and give each Wall the foundation to grow."
       >
         <Btn to="/services" tone="dark">See our services</Btn>
       </Answer>

@@ -127,6 +127,7 @@
 .sk-row__num { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: var(--sk-brand); }
 .sk-row__title { font-size: clamp(34px, 6.4vw, 108px); font-weight: 900; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; transition: color 0.4s, transform 0.6s var(--sk-ease); }
 .sk-row__line { max-width: 260px; font-size: 15px; font-weight: 300; line-height: 1.4; color: var(--sk-mute); text-align: right; transition: color 0.4s; }
+.sk-row__go svg { display: block; width: 22px; height: 22px; }
 .sk-row__go { width: 52px; height: 52px; border: 1px solid rgba(246, 239, 232, 0.25); border-radius: 50%; display: grid; place-items: center; font-size: 20px; transition: all 0.5s var(--sk-ease); }
 .sk-row a:hover { padding-left: 24px; }
 .sk-row a:hover::before { opacity: 1; }

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ScrollSmoother } from '@/lib/gsap'
-import { CtaBand, FaqList, pad2, WallDoors } from '@/components/site/blocks'
+import { Arrow, CtaBand, FaqList, pad2, WallDoors } from '@/components/site/blocks'
 import { SERVICES } from '@/data/services'
 import { useSeo, webPageLd, faqLd } from '@/lib/seo'
 
@@ -13,7 +13,7 @@ const WHY = [
 const FAQ = [
   {
     q: 'What does Wall of Creation do?',
-    a: 'Wall of Creation provides design, marketing, events, web development, product development, finance and IT services, and is the mother company of the Walls.',
+    a: 'Wall of Creation provides design, marketing, events, web development, product development, finance and IT services, and is the company behind the Walls.',
   },
   {
     q: 'What are the Walls?',
@@ -53,7 +53,7 @@ export default function Home() {
             <div className="hs-hero__shade" />
             <div className="hs-dim" />
             <div className="hs-hero__body">
-              <p className="hs-hero__eyebrow fade-anim" data-delay="0.7" data-offset="0">The mother company of the Walls</p>
+              <p className="hs-hero__eyebrow fade-anim" data-delay="0.7" data-offset="0">A design, marketing and technology company in India</p>
               <h1 className="hs-hero__title">
                 <span className="hs-hero__line"><span>We build walls </span></span>
                 <span className="hs-hero__line"><span>for what’s <em>next.</em></span></span>
@@ -65,7 +65,7 @@ export default function Home() {
                   <Link to="/contact" className="hs-hero__btn hs-hero__btn--ghost">Start a project</Link>
                 </div>
                 <button type="button" onClick={scrollOn} className="hs-hero__scroll">
-                  Scroll to explore <i aria-hidden="true">→</i>
+                  Scroll to explore <i aria-hidden="true"><Arrow /></i>
                 </button>
               </div>
             </div>
@@ -103,9 +103,9 @@ export default function Home() {
             <p className="lp-small fade-anim">Foundation. Focus.<br />Possibility.</p>
             <div className="fade-anim">
               <p className="lp-statement__text">
-                Wall of Creation is a design, marketing and technology company based in India, and the mother company of a growing ecosystem of specialized businesses called Walls.
+                Wall of Creation is a design, marketing and technology company based in India, and the company behind a growing ecosystem of specialized businesses called Walls.
               </p>
-              <Link to="/about" className="lp-arrowlink"><span>More about us</span><i aria-hidden="true">→</i></Link>
+              <Link to="/about" className="lp-arrowlink"><span>More about us</span><i aria-hidden="true"><Arrow /></i></Link>
             </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function Home() {
         <div className="lp-wrap">
           <div className="wc-more__head">
             <h2 className="wc-display fade-anim">Explore our Walls</h2>
-            <Link to="/walls" className="lp-arrowlink fade-anim"><span>All Walls</span><i aria-hidden="true">→</i></Link>
+            <Link to="/walls" className="lp-arrowlink fade-anim"><span>All Walls</span><i aria-hidden="true"><Arrow /></i></Link>
           </div>
           <WallDoors />
         </div>

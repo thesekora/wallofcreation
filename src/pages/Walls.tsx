@@ -85,7 +85,7 @@ export default function Walls() {
         <div className="wc-split__body">
           <p className="wc-eyebrow">Also under the roof</p>
           <h2 className="fade-anim">Sekora</h2>
-          <p className="fade-anim">Our manufacturing division: premium desk essentials 3D-printed in plant-based PLA, plus corporate gifting, white-label products and rapid prototyping.</p>
+          <p className="fade-anim">Our manufacturing division: premium desk essentials 3D printed in PLA made from plants, plus corporate gifting, white label products and rapid prototyping.</p>
           <div className="fade-anim"><Link to="/sekora" className="wc-btn wc-btn--dark"><span>Visit Sekora</span><Arrow /></Link></div>
         </div>
       </section>

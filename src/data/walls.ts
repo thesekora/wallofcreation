@@ -51,13 +51,13 @@ export const WALLS: Wall[] = [
     name: "Wall of IoT",
     path: "/walls/iot",
     tagline: "The physical world, connected.",
-    desc: "Connected systems, intelligent devices and real-world technology built around data and automation.",
+    desc: "Connected systems, intelligent devices and real world technology built around data and automation.",
     image: "/img/v2/wall-iot.webp",
     alt: "Sensors among lush plants in a glass greenhouse at dusk",
     accent: "#8FB3A5",
     page: {
       seoTitle: "Wall of IoT: Connected Devices & Automation",
-      meta: "Wall of IoT builds connected systems, intelligent devices and automation around real-world data. Part of Wall of Creation, based in India.",
+      meta: "Wall of IoT builds connected systems, intelligent devices and automation around real world data. Part of Wall of Creation, based in India.",
       headline: "Let the real world report in.",
       question: "What does Wall of IoT do?",
       answer:
@@ -157,7 +157,7 @@ export const LIVE_WALLS = WALLS.filter((w) => w.live !== false)
 
 /** Doors for Walls still being built. Deliberately nameless. */
 export const BUILDING_WALLS = [
-  { image: "/img/v2/building-1.webp", alt: "A tall stone arch framed by scaffolding, with warm light beyond" },
-  { image: "/img/v2/building-2.webp", alt: "A half-built stone arch beside stacked blocks and a hanging rope pulley" },
+  { image: "/img/v2/building-1.webp", alt: "A tall stone arch framed by scaffolding, with warm light beyond", stage: "construction", tag: "Under construction", title: "Being built" },
+  { image: "/img/v2/blueprint-1.webp", alt: "A blueprint drawing of a tall stone arch with a grid and dimension lines", stage: "planning", tag: "In planning", title: "Being planned" },
 ]
 

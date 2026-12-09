@@ -99,9 +99,9 @@ function InteractiveContactForm() {
 
   const handleSubmit = () => {
     setSubmitted(true)
-    const subject = encodeURIComponent(`Enquiry via wallofcreation.com — ${data.name}`)
+    const subject = encodeURIComponent(`Enquiry via wallofcreation.com: ${data.name}`)
     const body = encodeURIComponent(
-      `Name: ${data.name}\nEmail: ${data.email}\nOrganization: ${data.company || '—'}\nLooking for: ${data.service || '—'}\n\nMessage:\n${data.message || '—'}`
+      `Name: ${data.name}\nEmail: ${data.email}\nOrganization: ${data.company || 'Not given'}\nLooking for: ${data.service || 'Not given'}\n\nMessage:\n${data.message || 'Not given'}`
     )
     window.location.href = `mailto:hello@wallofcreation.com?subject=${subject}&body=${body}`
   }

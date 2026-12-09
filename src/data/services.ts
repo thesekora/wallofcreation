@@ -110,7 +110,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "How do you measure marketing results?",
-        a: "We agree the goal first, such as enquiries, sign-ups or sales, then report the numbers that move it.",
+        a: "We agree the goal first, such as enquiries, signups or sales, then report the numbers that move it.",
       },
     ],
     image: "/img/v2/svc-marketing.webp",
@@ -128,11 +128,11 @@ export const SERVICES: Service[] = [
     answer:
       "Wall of Creation conceives, designs and manages brand events end to end: the idea, the look, the production and the detail on the day.",
     seoTitle: "Brand Event Management & Design in India",
-    meta: "Event concept, design, branding, production and on-ground management from Wall of Creation. One team for your brand's events in India.",
+    meta: "Event concept, design, branding, production and event day management from Wall of Creation. One team for your brand's events in India.",
     scope: [
       { name: "Event concept and planning", text: "The reason to gather, the running order and the plan to deliver it." },
       { name: "Event design and branding", text: "Stage, space, signage and collateral that look like your brand." },
-      { name: "Production and on-ground management", text: "Vendors, set-up and show day, so you can focus on your guests." },
+      { name: "Production and event day management", text: "Vendors, setup and show day, so you can focus on your guests." },
     ],
     forYou: [
       "You are launching a product and want people to feel it.",
@@ -142,11 +142,11 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "What kind of events do you handle?",
-        a: "Brand-led events such as launches, gatherings, activations and exhibitions. Tell us the occasion and we will tell you how we would run it.",
+        a: "Events built around your brand, such as launches, gatherings, activations and exhibitions. Tell us the occasion and we will tell you how we would run it.",
       },
       {
         q: "Can you also design and market the event?",
-        a: "Yes. Design and marketing are in-house services, so the invitation, the space and the promotion come from one team.",
+        a: "Yes. Design and marketing sit under the same roof, so the invitation, the space and the promotion come from one team.",
       },
       {
         q: "When should we contact you?",
@@ -168,15 +168,15 @@ export const SERVICES: Service[] = [
     answer:
       "Wall of Creation builds websites and web applications that load quickly, work on every device and are structured so search engines and AI assistants can read them.",
     seoTitle: "Website & Web Application Development in India",
-    meta: "Fast, accessible, search-ready websites and web applications from Wall of Creation. Web development from India for clients worldwide.",
+    meta: "Fast, accessible websites and web applications built for search from Wall of Creation. Web development from India for clients worldwide.",
     scope: [
       { name: "Websites", text: "Company, product and campaign sites with design that matches your brand." },
       { name: "Web applications", text: "Portals, dashboards and tools your customers or team log in to." },
-      { name: "Performance and search-ready builds", text: "Speed, accessibility, metadata and structured data from the start." },
+      { name: "Performance and SEO foundations", text: "Speed, accessibility, metadata and structured data from the start." },
     ],
     forYou: [
       "Your site is slow, dated or hard to update.",
-      "You need a web tool that off-the-shelf software does not cover.",
+      "You need a web tool that standard software does not cover.",
       "Your website brings in no search traffic.",
     ],
     faqs: [
@@ -223,7 +223,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Do you build physical products too?",
-        a: "Our manufacturing division, Sekora, offers 3D-printed rapid prototyping and white-label products in plant-based PLA.",
+        a: "Our manufacturing division, Sekora, offers 3D printed rapid prototyping and white label products in PLA made from plants.",
       },
       {
         q: "Where should we start?",
@@ -247,7 +247,7 @@ export const SERVICES: Service[] = [
     seoTitle: "Accounting and Tax Services",
     meta: "Accounting, tax and compliance support and CFO advisory from Wall of Finance, part of Wall of Creation.",
     scope: [
-      { name: "Accounting and bookkeeping", text: "Bookkeeping, reconciliations and month-end close." },
+      { name: "Accounting and bookkeeping", text: "Bookkeeping, reconciliations and month end close." },
       { name: "Global taxation", text: "Indirect, income and withholding tax estimates and returns prepared." },
       { name: "Compliance and reporting", text: "Due dates tracked and reports prepared on a set calendar." },
       { name: "Financial advisory", text: "Virtual CFO support for planning, cash flow and forecasting." },
