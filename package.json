@@ -16,7 +16,7 @@
     "motion": "^13.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router-dom": "^7.18.2",
+    "react-router-dom": "^7.18.7",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
@@ -28,6 +28,14 @@
     "oxfmt": "^0.2.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
-    "vite": "^8.0.0"
+    "vite": "^8.4.2"
+  },
+  "overrides": {
+    "source-map-js": "^1.2.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "source-map-js": "^1.2.2"
+    }
   }
 }
