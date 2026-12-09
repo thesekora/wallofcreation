@@ -1,0 +1,519 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+
+/* ── Semantic color tokens (WOC brand) ──
+   This project doesn't run the shadcn CLI/registry (no components.json,
+   no generated theme) — components authored against shadcn's semantic
+   Tailwind classes (bg-background, text-foreground, bg-card, etc.) need
+   these tokens to resolve. Values are mapped to the existing WOC palette
+   (teal ground, cream ink, orange accent) rather than shadcn's defaults. */
+@theme {
+  --color-background: #061919;
+  --color-foreground: #EADBC8;
+  --color-card: #0d2929;
+  --color-card-foreground: #EADBC8;
+  --color-border: rgba(234, 219, 200, 0.12);
+  --color-muted: rgba(234, 219, 200, 0.08);
+  --color-muted-foreground: rgba(234, 219, 200, 0.5);
+  --color-primary: #E4572E;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #E4572E;
+  --color-accent-foreground: #ffffff;
+}
+
+:root {
+  --folder-back: #0a2020;
+  --folder-tab: #123838;
+  --folder-front: #145050;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* weight ceiling: Geist 400 / 500 / 600 only — browser-default bold is 700 */
+body { font-weight: 400; }
+.rx-page:not(.rx-page--sk) :where(h1, h2, h3, h4, h5, h6, b, strong, th) { font-weight: 600; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #061919;
+  color: #EADBC8;
+  font-family: 'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Hide native cursor globally — replaced by custom one */
+* { cursor: none !important; }
+/* ...except real text fields, which need a visible text-beam for editing */
+input, textarea { cursor: text !important; }
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #061919; }
+::-webkit-scrollbar-thumb { background: rgba(228,87,46,0.5); border-radius: 1px; }
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ── Stagger helper ── */
+.stagger-1 { transition-delay: 0.1s !important; }
+.stagger-2 { transition-delay: 0.2s !important; }
+.stagger-3 { transition-delay: 0.3s !important; }
+.stagger-4 { transition-delay: 0.4s !important; }
+.stagger-5 { transition-delay: 0.5s !important; }
+
+/* ── Marquee ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-run { animation: marquee 28s linear infinite; }
+.marquee-run:hover { animation-play-state: paused; }
+
+/* ── Float ── */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ── CTA background blobs — slow infinite drift ── */
+@keyframes ctaBlobDrift1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(-6%, 8%) scale(1.12); }
+  66%  { transform: translate(4%, -6%) scale(0.92); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes ctaBlobDrift2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(7%, -7%) scale(0.9); }
+  66%  { transform: translate(-5%, 5%) scale(1.15); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.cta-blob { will-change: transform; }
+.cta-blob-1 { animation: ctaBlobDrift1 16s ease-in-out infinite; }
+.cta-blob-2 { animation: ctaBlobDrift2 20s ease-in-out infinite; }
+
+/* ── Blueprint logo trim-path animations ── */
+
+/* Each shape draws in at a staggered time then holds, all reset together */
+@keyframes drawW {
+  0%   { stroke-dashoffset: 1; opacity: 0; }
+  4%   { opacity: 1; }
+  30%  { stroke-dashoffset: 0; }
+  80%  { stroke-dashoffset: 0; opacity: 0.9; }
+  92%  { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+
+@keyframes drawO {
+  0%   { stroke-dashoffset: 1; opacity: 0; }
+  28%  { stroke-dashoffset: 1; opacity: 0; }
+  32%  { opacity: 1; }
+  55%  { stroke-dashoffset: 0; }
+  80%  { stroke-dashoffset: 0; opacity: 0.9; }
+  92%  { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+
+@keyframes drawC {
+  0%   { stroke-dashoffset: 1; opacity: 0; }
+  50%  { stroke-dashoffset: 1; opacity: 0; }
+  54%  { opacity: 1; }
+  72%  { stroke-dashoffset: 0; }
+  80%  { stroke-dashoffset: 0; opacity: 0.9; }
+  92%  { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+
+/* Blueprint grid crosshair pulse */
+@keyframes crossPulse {
+  0%,100% { opacity: 0.15; transform: scale(1); }
+  50%      { opacity: 0.4;  transform: scale(1.3); }
+}
+
+/* Scanning line */
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  5%   { opacity: 0.6; }
+  95%  { opacity: 0.6; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.bp-draw-w {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawW 7s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+.bp-draw-o {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawO 7s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+.bp-draw-c {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawC 7s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+
+/* ── Level-up flash ── */
+@keyframes levelUp {
+  0%   { box-shadow: 0 0 0 0 rgba(228,87,46,0); }
+  30%  { box-shadow: 0 0 0 6px rgba(228,87,46,0.25), 0 4px 32px rgba(228,87,46,0.2); }
+  100% { box-shadow: 0 0 0 0 rgba(228,87,46,0); }
+}
+
+
+/* ── Service card ── */
+.svc-card {
+  border-top: 1px solid rgba(234,219,200,0.1);
+  transition: background 0.4s ease;
+}
+.svc-card:hover { background: rgba(234,219,200,0.03); }
+
+.svc-arrow {
+  width: 44px; height: 44px;
+  border: 1px solid rgba(234,219,200,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: rgba(234,219,200,0.4);
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  flex-shrink: 0;
+}
+.svc-card:hover .svc-arrow {
+  background: #E4572E;
+  border-color: #E4572E;
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+/* ── Magnetic btn ── */
+.mag-btn {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  display: inline-block;
+}
+
+/* ── Text underline draw ── */
+.underline-draw {
+  position: relative;
+}
+.underline-draw::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  height: 1px;
+  width: 0;
+  background: #E4572E;
+  transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.underline-draw:hover::after { width: 100%; }
+
+/* ── Split text for hero ── */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.split-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.16,1,0.3,1);
+}
+.split-word.in > span { transform: translateY(0); }
+
+/* ── Custom trend cursor: trailing ring + instant dot, blend-inverted ── */
+.cursor-ring-outer, .cursor-dot-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform;
+}
+.cursor-ring-inner {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: transparent;
+  mix-blend-mode: difference;
+  transition: width 0.35s cubic-bezier(0.16,1,0.3,1), height 0.35s cubic-bezier(0.16,1,0.3,1),
+    margin 0.35s cubic-bezier(0.16,1,0.3,1), background 0.35s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+.cursor-ring-inner.hover {
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  margin-top: -32px;
+  background: rgba(255,255,255,0.14);
+}
+.cursor-dot-inner {
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: currentColor;
+  mix-blend-mode: difference;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.cursor-dot-inner.hover { opacity: 0; transform: scale(0.3); }
+
+/* ── Infinite horizontal project scroller (faded boundary) ── */
+.infinite-scroll-mask {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+.infinite-track {
+  display: flex;
+  width: max-content;
+}
+@keyframes marqueeLTR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes marqueeRTL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.infinite-track-ltr { animation-name: marqueeLTR; animation-timing-function: linear; animation-iteration-count: infinite; }
+.infinite-track-rtl { animation-name: marqueeRTL; animation-timing-function: linear; animation-iteration-count: infinite; }
+.infinite-scroll-mask:hover .infinite-track { animation-play-state: paused; }
+
+/* ── Work / project showcase cards ── */
+.work-card {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1);
+}
+.work-card:hover {
+  transform: scale(1.045);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  z-index: 3;
+}
+.work-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.work-card:hover img { transform: scale(1.08); }
+
+/* ── Interactive contact form (splash-style, one field at a time) ── */
+.contact-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(234,219,200,0.2);
+  color: #EADBC8;
+  font-family: 'Geist', system-ui, sans-serif;
+  padding: 10px 2px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.contact-input::placeholder { color: rgba(234,219,200,0.25); }
+.contact-input:focus { border-bottom-color: #E4572E; }
+
+.contact-choice {
+  transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+.contact-choice:hover { border-color: rgba(228,87,46,0.5) !important; background: rgba(228,87,46,0.06) !important; }
+
+.contact-nav-btn { transition: opacity 0.2s ease, transform 0.2s ease; }
+.contact-nav-btn:hover:not(:disabled) { transform: translateX(2px); }
+.contact-nav-btn:disabled { cursor: default; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; align-items: start; }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+}
+
+/* ── Shiny CTA button (src/components/ui/shiny-button.tsx) ──
+   Ported from a community "styled-jsx" component — Vite has no styled-jsx,
+   so the animated conic-gradient border, dot pattern and shimmer live here
+   as plain CSS instead, recolored to the WOC palette (dark teal ground,
+   orange highlight, cream shine/text in place of the original black/blue). */
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --gradient-angle-offset {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --gradient-percent {
+  syntax: '<percentage>';
+  initial-value: 5%;
+  inherits: false;
+}
+@property --gradient-shine {
+  syntax: '<color>';
+  initial-value: white;
+  inherits: false;
+}
+
+.shiny-cta {
+  --shiny-cta-bg: #061919;
+  --shiny-cta-bg-subtle: #0d2929;
+  --shiny-cta-fg: #EADBC8;
+  --shiny-cta-highlight: #E4572E;
+  --shiny-cta-highlight-subtle: #f2926f;
+  --animation: gradient-angle linear infinite;
+  --duration: 3s;
+  --shadow-size: 2px;
+  --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  outline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 14px 28px;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: 360px;
+  color: var(--shiny-cta-fg);
+  background: linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    conic-gradient(
+      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+      transparent,
+      var(--shiny-cta-highlight) var(--gradient-percent),
+      var(--gradient-shine) calc(var(--gradient-percent) * 2),
+      var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+      transparent calc(var(--gradient-percent) * 4)
+    ) border-box;
+  box-shadow: inset 0 0 0 1px var(--shiny-cta-bg-subtle), 0 2px 12px rgba(228,87,46,0.25);
+  transition: var(--transition);
+  transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, box-shadow;
+}
+
+.shiny-cta--sm { padding: 12px 18px; font-size: 11px; }
+.shiny-cta--block { width: 100%; }
+
+.shiny-cta::before,
+.shiny-cta::after,
+.shiny-cta span::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  z-index: -1;
+}
+
+.shiny-cta:active { translate: 0 1px; }
+
+/* Dots pattern */
+.shiny-cta::before {
+  --size: calc(100% - var(--shadow-size) * 3);
+  --position: 2px;
+  --space: calc(var(--position) * 2);
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(
+    circle at var(--position) var(--position),
+    var(--shiny-cta-fg) calc(var(--position) / 4),
+    transparent 0
+  ) padding-box;
+  background-size: var(--space) var(--space);
+  background-repeat: space;
+  mask-image: conic-gradient(
+    from calc(var(--gradient-angle) + 45deg),
+    black,
+    transparent 10% 90%,
+    black
+  );
+  border-radius: inherit;
+  opacity: 0.25;
+  z-index: -1;
+}
+
+/* Inner shimmer */
+.shiny-cta::after {
+  --animation: shiny-shimmer linear infinite;
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(-50deg, transparent, var(--shiny-cta-highlight), transparent);
+  mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+  opacity: 0.5;
+}
+
+.shiny-cta span { z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+
+.shiny-cta span::before {
+  --size: calc(100% + 1rem);
+  width: var(--size);
+  height: var(--size);
+  box-shadow: inset 0 -1ex 2rem 4px var(--shiny-cta-highlight);
+  opacity: 0;
+  transition: opacity var(--transition);
+  animation: calc(var(--duration) * 1.5) shiny-breathe linear infinite;
+}
+
+/* Animate */
+.shiny-cta,
+.shiny-cta::before,
+.shiny-cta::after {
+  animation: var(--animation) var(--duration),
+    var(--animation) calc(var(--duration) / 0.4) reverse paused;
+  animation-composition: add;
+}
+
+.shiny-cta:is(:hover, :focus-visible) {
+  --gradient-percent: 20%;
+  --gradient-angle-offset: 95deg;
+  --gradient-shine: var(--shiny-cta-highlight-subtle);
+}
+.shiny-cta:is(:hover, :focus-visible),
+.shiny-cta:is(:hover, :focus-visible)::before,
+.shiny-cta:is(:hover, :focus-visible)::after {
+  animation-play-state: running;
+}
+.shiny-cta:is(:hover, :focus-visible) span::before { opacity: 1; }
+
+@keyframes gradient-angle { to { --gradient-angle: 360deg; } }
+@keyframes shiny-shimmer { to { rotate: 360deg; } }
+@keyframes shiny-breathe {
+  from, to { scale: 1; }
+  50% { scale: 1.2; }
+}
+
+/* ── Tech Stack Arena badges (src/components/TechStackArena.tsx) ── */
+.tech-badge { transition: box-shadow 0.25s ease; }
+.tech-badge:hover { box-shadow: 0 12px 36px -6px rgba(228,87,46,0.4), inset 0 1px 0 rgba(255,255,255,0.18) !important; }

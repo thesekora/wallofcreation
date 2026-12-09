@@ -1,0 +1,15 @@
+{
+  "title": "Wall of Creation — One Wall. Many Possibilities.",
+  "description": "Design, marketing, events, web and product development, and IT services from Wall of Creation — the mother company of the Walls: Finance, IoT and Asset Management.",
+  "language": "en",
+  "icons": {
+    "icon": "/favicon.svg"
+  },
+  "openGraph": {
+    "image": "https://wallofcreation.com/og.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
