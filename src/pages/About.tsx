@@ -19,7 +19,7 @@ const FAQ = [
   },
   {
     q: 'Which Walls are open today?',
-    a: 'Wall of Finance, Wall of IoT and Wall of Asset Management. Sekora, our workspace-essentials and 3D-printing division, is also part of Wall of Creation.',
+    a: 'Wall of Finance is open today, and more Walls are being built. Sekora, our workspace-essentials and 3D-printing division, is also part of Wall of Creation.',
   },
   {
     q: 'Do you work with clients outside India?',
@@ -35,7 +35,7 @@ export default function About() {
   useSeo({
     title: 'About Wall of Creation: One Company, Many Walls',
     description:
-      'Wall of Creation is a design, marketing and technology company in India and the mother company of the Walls: Finance, IoT and Asset Management.',
+      'Wall of Creation is a design, marketing and technology company in India and the mother company of the Walls, starting with Wall of Finance.',
     path: '/about',
     image: '/img/v2/about.webp',
     jsonLd: [webPageLd('/about', 'About Wall of Creation', 'AboutPage'), breadcrumbLd([{ name: 'About', path: '/about' }]), faqLd(FAQ)],

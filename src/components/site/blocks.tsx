@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ScrollSmoother } from '@/lib/gsap'
 import type { Faq } from '@/data/services'
-import { WALLS } from '@/data/walls'
+import { BUILDING_WALLS, LIVE_WALLS } from '@/data/walls'
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')
 
@@ -113,12 +113,12 @@ export function FaqList({ faqs, title = 'Questions, answered.', dark = false }: 
   )
 }
 
-/** Tall image doorways, one per Wall; the hovered one opens wider. */
+/** Tall image doorways: one per open Wall, then nameless ones for Walls still being built. */
 export function WallDoors({ exclude, heading = 'h3' }: { exclude?: string; heading?: 'h2' | 'h3' }) {
   const H = heading
   return (
     <div className="wc-doors">
-      {WALLS.filter((w) => w.slug !== exclude).map((w) => (
+      {LIVE_WALLS.filter((w) => w.slug !== exclude).map((w) => (
         <Link key={w.slug} to={w.path} className="wc-door" style={{ ['--accent' as string]: w.accent }} data-cursor-text="Enter">
           <img src={w.image} alt={w.alt} loading="lazy" />
           <div className="wc-door__body">
@@ -126,6 +126,16 @@ export function WallDoors({ exclude, heading = 'h3' }: { exclude?: string; headi
             <p>{w.tagline}</p>
           </div>
         </Link>
+      ))}
+      {BUILDING_WALLS.map((b) => (
+        <div key={b.image} className="wc-door wc-door--building">
+          <img src={b.image} alt={b.alt} loading="lazy" />
+          <div className="wc-door__body">
+            <span className="wc-door__tag">Under construction</span>
+            <H>Being built</H>
+            <p>A new Wall is on its way.</p>
+          </div>
+        </div>
       ))}
     </div>
   )

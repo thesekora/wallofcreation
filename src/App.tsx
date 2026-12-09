@@ -9,7 +9,7 @@ import WallPage from "@/pages/WallPage"
 import About from "@/pages/About"
 import Contact from "@/pages/Contact"
 import Sekora from "@/pages/Sekora"
-import { WALLS } from "@/data/walls"
+import { LIVE_WALLS } from "@/data/walls"
 
 export default function App() {
   return (
@@ -20,9 +20,11 @@ export default function App() {
         <Route path="services/:slug" element={<ServicePage />} />
         <Route path="walls" element={<Walls />} />
         <Route path="walls/finance" element={<FinanceWall />} />
-        {WALLS.filter((w) => w.page).map((w) => (
+        {LIVE_WALLS.filter((w) => w.page).map((w) => (
           <Route key={w.slug} path={`walls/${w.slug}`} element={<WallPage slug={w.slug} />} />
         ))}
+        {/* Walls that are not open yet (and old links to them) go to the Walls page */}
+        <Route path="walls/*" element={<Navigate to="/walls" replace />} />
         <Route path="sekora" element={<Sekora />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />

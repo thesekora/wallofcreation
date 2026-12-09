@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Arrow, CtaBand, FaqList, Hero, pad2 } from '@/components/site/blocks'
-import { WALLS } from '@/data/walls'
+import { BUILDING_WALLS, LIVE_WALLS } from '@/data/walls'
 import { useSeo, webPageLd, breadcrumbLd, faqLd, SITE_URL } from '@/lib/seo'
 
 const FAQ = [
@@ -10,19 +10,19 @@ const FAQ = [
   },
   {
     q: 'Which Walls are open today?',
-    a: 'Wall of Finance, Wall of IoT and Wall of Asset Management. More Walls are being built.',
+    a: 'Wall of Finance is open today. More Walls are being built, and we will announce each one when it opens.',
   },
   {
     q: 'Which Wall should I choose?',
-    a: 'Choose Wall of Finance for accounting, tax and money decisions, Wall of IoT for connected devices and automation, and Wall of Asset Management for tracking and managing what your business owns.',
+    a: 'Choose Wall of Finance for accounting, tax and money decisions. For design, marketing, events, web, product or IT work, Wall of Creation’s own teams can help; start with a message to us.',
   },
 ]
 
 export default function Walls() {
   useSeo({
-    title: 'Our Walls: Finance, IoT & Asset Management',
+    title: 'Our Walls: Wall of Finance Is Open, More on the Way',
     description:
-      'Explore the Walls of Wall of Creation: Wall of Finance, Wall of IoT and Wall of Asset Management. Specialized businesses, one ecosystem.',
+      'Wall of Finance is open, and more Walls are being built. Specialized businesses from Wall of Creation, one ecosystem.',
     path: '/walls',
     image: '/img/v2/walls.webp',
     jsonLd: [
@@ -30,7 +30,7 @@ export default function Walls() {
         ...webPageLd('/walls', 'The Walls of Wall of Creation', 'CollectionPage'),
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: WALLS.map((w, i) => ({
+          itemListElement: LIVE_WALLS.map((w, i) => ({
             '@type': 'ListItem',
             position: i + 1,
             item: { '@type': 'Organization', name: w.name, description: w.desc, url: `${SITE_URL}${w.path}`, parentOrganization: { '@id': `${SITE_URL}/#organization` } },
@@ -46,14 +46,14 @@ export default function Walls() {
     <>
       <Hero
         image="/img/v2/walls.webp"
-        alt="Three tall arched openings glowing warmly in a long deep teal wall"
+        alt="Tall arched openings glowing warmly in a long deep teal wall"
         eyebrow="Explore our Walls"
-        title="Three doors. Pick yours."
-        lead="Different problems. Different expertise. One ecosystem."
+        title="The first door is open."
+        lead="Wall of Finance is open. More Walls are being built."
         crumbs={[{ name: 'Walls' }]}
       />
 
-      {WALLS.map((w, i) => (
+      {LIVE_WALLS.map((w, i) => (
         <section key={w.slug} className="wc-wallrow" style={{ ['--accent' as string]: w.accent }}>
           <Link to={w.path} data-cursor-text="Enter" data-cursor-color="#FFFFFF">
             <div className="wc-wallrow__img wc-parallax"><img src={w.image} alt={w.alt} loading="lazy" /></div>
@@ -66,6 +66,17 @@ export default function Walls() {
           </Link>
         </section>
       ))}
+
+      <section className="wc-wallrow wc-wallrow--building" style={{ ['--accent' as string]: '#D9A46A' }}>
+        <div>
+          <div className="wc-wallrow__img wc-parallax"><img src={BUILDING_WALLS[0].image} alt={BUILDING_WALLS[0].alt} loading="lazy" /></div>
+          <div className="wc-wallrow__body lp-wrap">
+            <span>Under construction</span>
+            <h2 className="fade-anim">More Walls are being built.</h2>
+            <p className="fade-anim">Each new Wall opens with its own name and purpose. We will announce them here as they are ready.</p>
+          </div>
+        </div>
+      </section>
 
       <section className="wc-split">
         <div className="wc-split__img wc-parallax">

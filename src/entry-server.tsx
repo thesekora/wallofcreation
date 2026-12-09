@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server"
 import { StaticRouter } from "react-router-dom"
 import App from "./App"
 import { SERVICES } from "./data/services"
-import { WALLS } from "./data/walls"
+import { LIVE_WALLS } from "./data/walls"
 import { takeSeo, fullTitle, SITE_URL, OG_IMAGE } from "./lib/seo"
 
 export const ROUTES = [
@@ -12,7 +12,7 @@ export const ROUTES = [
   "/services",
   ...SERVICES.map((s) => s.path).filter((p) => p.startsWith("/services/")),
   "/walls",
-  ...WALLS.map((w) => w.path),
+  ...LIVE_WALLS.map((w) => w.path),
   "/about",
   "/sekora",
   "/contact",

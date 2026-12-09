@@ -9,7 +9,7 @@ import { useSeo, webPageLd, breadcrumbLd } from '@/lib/seo'
 // ─── Contact form data ───────────────────────────────────────────────────────
 type ContactFormData = { name: string; email: string; company: string; service: string; message: string }
 const CONTACT_EMPTY: ContactFormData = { name: '', email: '', company: '', service: '', message: '' }
-const CONTACT_OPTIONS = [...SERVICES.map((s) => s.title), 'Wall of IoT', 'Wall of Asset Management', 'Not sure yet']
+const CONTACT_OPTIONS = [...SERVICES.map((s) => s.title), 'Not sure yet']
 const CONTACT_STEPS = ['name', 'email', 'company', 'service', 'message', 'summary'] as const
 type ContactStep = typeof CONTACT_STEPS[number]
 

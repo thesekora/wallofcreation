@@ -17,7 +17,7 @@ const FAQ = [
   },
   {
     q: 'What are the Walls?',
-    a: 'Walls are specialized businesses within Wall of Creation: Wall of Finance, Wall of IoT and Wall of Asset Management.',
+    a: 'Walls are specialized businesses within Wall of Creation. Wall of Finance is open today, and more Walls are being built.',
   },
   {
     q: 'Where is Wall of Creation based?',

@@ -156,7 +156,7 @@ export default function FinanceWall() {
 
       <section className="wc-more wc-more--dark">
         <div className="lp-wrap">
-          <h2 className="wc-h2 fade-anim">The other Walls.</h2>
+          <h2 className="wc-h2 fade-anim">More Walls are being built.</h2>
           <WallDoors exclude="finance" />
         </div>
       </section>

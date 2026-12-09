@@ -17,6 +17,8 @@ export type Wall = {
   alt: string
   /** The Wall's own accent, from the WOC family. */
   accent: string
+  /** false hides the Wall everywhere (menus, footer, pages, search files) until it is ready. */
+  live?: boolean
   page?: {
     seoTitle: string
     meta: string
@@ -45,6 +47,7 @@ export const WALLS: Wall[] = [
   },
   {
     slug: "iot",
+    live: false,
     name: "Wall of IoT",
     path: "/walls/iot",
     tagline: "The physical world, connected.",
@@ -95,6 +98,7 @@ export const WALLS: Wall[] = [
   },
   {
     slug: "asset-management",
+    live: false,
     name: "Wall of Asset Management",
     path: "/walls/asset-management",
     tagline: "Every asset, in clear view.",
@@ -147,3 +151,13 @@ export const WALLS: Wall[] = [
 ]
 
 export const getWall = (slug: string) => WALLS.find((w) => w.slug === slug)
+
+/** Walls that are open today. To open another Wall, remove its `live: false` line above. */
+export const LIVE_WALLS = WALLS.filter((w) => w.live !== false)
+
+/** Doors for Walls still being built. Deliberately nameless. */
+export const BUILDING_WALLS = [
+  { image: "/img/v2/building-1.webp", alt: "A tall stone arch framed by scaffolding, with warm light beyond" },
+  { image: "/img/v2/building-2.webp", alt: "A half-built stone arch beside stacked blocks and a hanging rope pulley" },
+]
+

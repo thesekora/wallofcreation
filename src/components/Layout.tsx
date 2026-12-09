@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { LogoFull } from './LogoFull'
 import { SERVICES } from '@/data/services'
-import { WALLS } from '@/data/walls'
+import { LIVE_WALLS } from '@/data/walls'
 import { gsap, ScrollSmoother, ScrollTrigger } from '@/lib/gsap'
 import { initPageMotion } from '@/lib/pageMotion'
 
@@ -236,7 +236,7 @@ export default function Layout() {
               <nav aria-label="Company" className="lp-menu__col lp-menu__col--b">
                 <p className="lp-menu__label"><Link to="/walls" onClick={close}>Explore our Walls →</Link></p>
                 <ul className="lp-menu__wallcards">
-                  {WALLS.map((w, i) => (
+                  {LIVE_WALLS.map((w, i) => (
                     <li key={w.slug} style={{ ['--i' as string]: i + 1 }}>
                       <Link to={w.path} onClick={close}>
                         <img src={w.image} alt="" loading="lazy" />
@@ -244,6 +244,10 @@ export default function Layout() {
                       </Link>
                     </li>
                   ))}
+                  <li className="lp-menu__soon" style={{ ['--i' as string]: LIVE_WALLS.length + 1 }}>
+                    <i aria-hidden="true" />
+                    <span><strong>Being built</strong><small>More Walls are on the way.</small></span>
+                  </li>
                 </ul>
                 <p className="lp-menu__label lp-menu__label--gap">Company</p>
                 <ul className="lp-menu__mid">
@@ -290,9 +294,10 @@ export default function Layout() {
                   <div>
                     <p className="lp-footer__label">Explore our Walls</p>
                     <ul className="lp-footer__big lp-footer__big--sm">
-                      {WALLS.map((w) => (
+                      {LIVE_WALLS.map((w) => (
                         <li key={w.slug}><Link to={w.path}>{w.name}</Link></li>
                       ))}
+                      <li className="lp-footer__soon">More Walls are on the way</li>
                       <li><Link to="/sekora">Sekora</Link></li>
                     </ul>
                   </div>
@@ -319,9 +324,10 @@ export default function Layout() {
                     </div>
                     <div>
                       <p>The Walls</p>
-                      {WALLS.map((w) => (
+                      {LIVE_WALLS.map((w) => (
                         <Link key={w.slug} className="lp-ul" to={w.path}>{w.name}</Link>
                       ))}
+                      <span className="lp-footer__note">More Walls are on the way</span>
                     </div>
                   </div>
                   <div className="lp-footer__rule" />
