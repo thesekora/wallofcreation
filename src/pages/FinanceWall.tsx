@@ -14,9 +14,9 @@ const jump = (id: string) => (e: React.MouseEvent) => {
 export default function FinanceWall() {
   const wall = getWall('finance')!
   useSeo({
-    title: 'Wall of Finance: Accounting, Tax & Virtual CFO in India',
+    title: 'Wall of Finance: Accounting, Tax & Virtual CFO',
     description:
-      'Bookkeeping, GST, income tax, TDS and compliance support, with virtual CFO advisory, from Wall of Finance. Part of Wall of Creation, India.',
+      'Financial accounting, bookkeeping, tax and compliance support, with virtual CFO advisory, from Wall of Finance. Part of Wall of Creation.',
     path: wall.path,
     image: wall.image,
     jsonLd: [

@@ -7,7 +7,7 @@ export const PILLARS = [
   {
     id: "accounting",
     verb: "Keep it",
-    title: "Accounting",
+    title: "Financial accounting",
     line: "Books that are current, matched and ready when you need them.",
     when: "Your books are months behind and you are deciding from the bank balance.",
     items: [
@@ -26,9 +26,9 @@ export const PILLARS = [
     line: "Know what is due, when it is due and that it is being prepared.",
     when: "Due dates arrive as surprises and paperwork is scattered.",
     items: [
-      { name: "GST", text: "Registration support, returns and input tax credit reconciliation." },
-      { name: "Income tax", text: "Advance tax estimates and income tax return preparation." },
-      { name: "TDS", text: "Deductions worked out, deposits tracked and returns prepared." },
+      { name: "Indirect tax", text: "VAT, GST and sales tax registration support, returns and credit reconciliation." },
+      { name: "Income tax", text: "Tax estimates, instalments and return preparation." },
+      { name: "Withholding tax", text: "Deductions worked out, deposits tracked and returns prepared." },
       { name: "Compliance calendar", text: "Every due date in one place, with who does what." },
     ],
     image: "/img/v2/fin-tax.webp",
@@ -65,7 +65,7 @@ export const FINANCE_FAQ: Faq[] = [
   },
   {
     q: "What services does Wall of Finance offer?",
-    a: "Bookkeeping, reconciliations and month-end close; GST, income tax, TDS and compliance support; and virtual CFO, management reporting and forecasting.",
+    a: "Bookkeeping, reconciliations and month-end close; indirect tax, income tax, withholding tax and compliance support; and virtual CFO, management reporting and forecasting.",
   },
   {
     q: "Who is Wall of Finance for?",
