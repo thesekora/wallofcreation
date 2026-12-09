@@ -103,7 +103,7 @@ function InteractiveContactForm() {
     const body = encodeURIComponent(
       `Name: ${data.name}\nEmail: ${data.email}\nOrganization: ${data.company || 'Not given'}\nLooking for: ${data.service || 'Not given'}\n\nMessage:\n${data.message || 'Not given'}`
     )
-    window.location.href = `mailto:hello@wallofcreation.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:info@wallofcreation.com?subject=${subject}&body=${body}`
   }
 
   const resetForm = () => {

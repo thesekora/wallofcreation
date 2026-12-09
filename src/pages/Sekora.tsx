@@ -211,7 +211,7 @@ function Enquiry() {
     const body = encodeURIComponent(
       `Name: ${data.name}\nWork email: ${data.email}\nCompany: ${data.company || 'Not given'}\nEstimated volume: ${data.volume || 'Not given'}\n\nWhat they need:\n${data.message || 'Not given'}`,
     )
-    window.location.href = `mailto:hello@wallofcreation.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:info@wallofcreation.com?subject=${subject}&body=${body}`
   }
 
   return (
