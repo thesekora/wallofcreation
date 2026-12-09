@@ -1,4 +1,4 @@
-# Wall of Creation — crawlers and AI assistants are welcome.
+# Wall of Creation: crawlers and AI assistants are welcome.
 User-agent: *
 Allow: /
 
