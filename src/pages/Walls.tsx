@@ -20,9 +20,9 @@ const FAQ = [
 
 export default function Walls() {
   useSeo({
-    title: 'Our Walls: Wall of Finance Is Open, More on the Way',
+    title: 'Our Walls: Wall of Finance Is Open',
     description:
-      'Wall of Finance is open, and more Walls are being built. Specialized businesses from Wall of Creation, one ecosystem.',
+      'Wall of Finance is open, and more Walls are being built. Explore the specialized businesses of Wall of Creation, each focused on one kind of work.',
     path: '/walls',
     image: '/img/v2/walls.webp',
     jsonLd: [

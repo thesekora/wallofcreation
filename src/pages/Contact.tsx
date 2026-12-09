@@ -18,7 +18,7 @@ export default function Contact() {
   useSeo({
     title: 'Contact Wall of Creation: Start a Project',
     description:
-      'Tell Wall of Creation what you need: design, marketing, events, web, product, finance, IT or one of our Walls. Email hello@wallofcreation.com.',
+      'Tell Wall of Creation what you need: design, marketing, events, web, product, finance, IT or one of our Walls. Email info@wallofcreation.com.',
     path: '/contact',
     image: '/img/v2/contact.webp',
     jsonLd: [webPageLd('/contact', 'Contact Wall of Creation', 'ContactPage'), breadcrumbLd([{ name: 'Contact', path: '/contact' }])],
@@ -50,7 +50,7 @@ export default function Contact() {
 function ContactDetails() {
   return (
     <div className="rx-contact__facts fade-anim" style={{ alignSelf: 'start' }}>
-      <div><small>Email</small><a href="mailto:hello@wallofcreation.com">hello@wallofcreation.com</a></div>
+      <div><small>Email</small><a href="mailto:info@wallofcreation.com">info@wallofcreation.com</a></div>
       <div><small>Based in</small><span>India, working worldwide</span></div>
       <div><small>The Walls</small><Link to="/walls">See all Walls →</Link></div>
       <div><small>Sekora</small><Link to="/sekora">Business orders and enquiries →</Link></div>

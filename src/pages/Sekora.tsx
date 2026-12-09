@@ -40,7 +40,7 @@ export default function Sekora() {
     raw: true,
     title: 'Sekora for Business: Corporate Gifting & Prototyping',
     description:
-      'Sekora, the manufacturing division of Wall of Creation, prints premium desk essentials in 3D using PLA made from plants. Order in bulk for corporate gifting, white label products and rapid prototyping.',
+      'Sekora, the manufacturing division of Wall of Creation, 3D prints desk essentials in plant made PLA for corporate gifting, white label products and prototyping.',
     path: '/sekora',
     jsonLd: {
       '@context': 'https://schema.org',

@@ -5,7 +5,7 @@ import { useSeo, webPageLd, breadcrumbLd, SITE_URL } from '@/lib/seo'
 
 export default function Services() {
   useSeo({
-    title: 'Services: Design, Marketing, Web, Finance & IT in India',
+    title: 'Our Services: Design, Marketing, Web & IT',
     description:
       'Design, marketing, events, web development, product development, finance and IT services from Wall of Creation. Based in India, working worldwide.',
     path: '/services',

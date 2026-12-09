@@ -27,7 +27,7 @@ const FAQ = [
   },
   {
     q: 'How do I start a project?',
-    a: 'Write to hello@wallofcreation.com or use the contact form and tell us what you need.',
+    a: 'Write to info@wallofcreation.com or use the contact form and tell us what you need.',
   },
 ]
 

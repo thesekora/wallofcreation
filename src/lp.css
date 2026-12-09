@@ -221,7 +221,7 @@ html, body { background: #ffffff; color: #0b1616; }
 /* ── Footer ── */
 .lp-footer { background: #0a1c1c; color: #fff; }
 .lp-footer a { color: inherit; text-decoration: none; }
-.lp-footer__band { position: relative; min-height: 720px; padding: 70px 0 60px; background-size: cover; background-position: center; }
+.lp-footer__band { position: relative; min-height: 720px; padding: 70px 0 60px; background-image: url(/img/v2/band.webp); background-size: cover; background-position: center; }
 .lp-footer__shade { position: absolute; inset: 0; background: rgba(8, 12, 12, 0.62); }
 .lp-footer__grid { position: relative; display: grid; grid-template-columns: 1fr 640px; gap: 40px; border-top: 1px solid rgba(255, 255, 255, 0.35); padding-top: 26px; }
 .lp-footer__label { margin: 0 0 16px; font-size: 14px; font-weight: 500; }

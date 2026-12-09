@@ -6,17 +6,25 @@ import path from "node:path"
 import siteConfiguration from "./.figma/make/site.json"
 
 // Vite config — https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === "development"
 
   return {
+    // "./" keeps files such as fonts findable from the folder they sit in, so the
+    // built site also works when index.html is opened straight from disk.
     base: process.env.FIGMA_PUBLIC_URL
       ? `${process.env.FIGMA_PUBLIC_URL}/`
-      : "/",
+      : "./",
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,
+      cssCodeSplit: false,
+      // One plain script (not an ES module): browsers refuse module scripts
+      // when index.html is opened from a folder, and this keeps that working.
+      rollupOptions: isSsrBuild
+        ? {}
+        : { output: { format: "iife" as const, inlineDynamicImports: true } },
     },
     plugins: [
       react(),

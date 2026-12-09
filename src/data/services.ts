@@ -44,7 +44,7 @@ export const SERVICES: Service[] = [
     headline: "Be recognized before you speak.",
     answer:
       "Wall of Creation designs brand identities, user interfaces, visual systems and motion for businesses that need to look as good as they are and stay consistent everywhere they appear.",
-    seoTitle: "Brand Identity & UI/UX Design Company in India",
+    seoTitle: "Brand & UI/UX Design Company in India",
     meta: "Brand identity, UI/UX design, visual systems and motion from Wall of Creation. Based in India, designing for businesses worldwide.",
     scope: [
       { name: "Brand identity", text: "Logo, colour, type and voice that belong to you and nobody else." },
@@ -127,7 +127,7 @@ export const SERVICES: Service[] = [
     headline: "Rooms people remember.",
     answer:
       "Wall of Creation conceives, designs and manages brand events end to end: the idea, the look, the production and the detail on the day.",
-    seoTitle: "Brand Event Management & Design in India",
+    seoTitle: "Brand Event Management in India",
     meta: "Event concept, design, branding, production and event day management from Wall of Creation. One team for your brand's events in India.",
     scope: [
       { name: "Event concept and planning", text: "The reason to gather, the running order and the plan to deliver it." },
@@ -167,7 +167,7 @@ export const SERVICES: Service[] = [
     headline: "Websites that get found and load fast.",
     answer:
       "Wall of Creation builds websites and web applications that load quickly, work on every device and are structured so search engines and AI assistants can read them.",
-    seoTitle: "Website & Web Application Development in India",
+    seoTitle: "Website & App Development in India",
     meta: "Fast, accessible websites and web applications built for search from Wall of Creation. Web development from India for clients worldwide.",
     scope: [
       { name: "Websites", text: "Company, product and campaign sites with design that matches your brand." },
@@ -204,7 +204,7 @@ export const SERVICES: Service[] = [
     headline: "From a sketch to something people use.",
     answer:
       "Wall of Creation turns ideas into products: shaping the concept, designing and prototyping it, and building it into something your customers can actually use.",
-    seoTitle: "Product Design & Development Company in India",
+    seoTitle: "Product Design & Development in India",
     meta: "Product strategy, design, prototyping, build and launch from Wall of Creation. Take your idea to market with one team based in India.",
     scope: [
       { name: "Concept and product strategy", text: "The problem, the user and the smallest version worth building." },
@@ -268,7 +268,7 @@ export const SERVICES: Service[] = [
     headline: "Technology that stays up and keeps up.",
     answer:
       "Wall of Creation builds and runs the technology behind your business: custom software, cloud infrastructure and the integrations that connect your tools, with security in mind.",
-    seoTitle: "IT Services: Custom Software, Cloud & Security in India",
+    seoTitle: "IT Services: Software, Cloud & Security",
     meta: "Custom software, cloud and DevOps, API integration and cybersecurity from Wall of Creation. IT services from India for businesses worldwide.",
     scope: [
       { name: "Custom software", text: "Software shaped around how your business actually works." },

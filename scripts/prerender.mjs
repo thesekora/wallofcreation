@@ -9,7 +9,25 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const dist = path.join(root, "dist")
 const { render, ROUTES } = await import(pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href)
 
-const template = await readFile(path.join(dist, "index.html"), "utf8")
+// The built shell loads a module script; swap it for a plain deferred script
+// (module scripts do not run from a double-clicked file) and drop the
+// crossorigin flags that also fail there.
+const template = (await readFile(path.join(dist, "index.html"), "utf8"))
+  .replace(/<script type="module" crossorigin src=/g, "<script defer src=")
+  .replace(/(<link rel="stylesheet") crossorigin/g, "$1")
+  // Paths are made root based here, then each page gets its own relative form below.
+  .replace(/(src|href)="\.\//g, '$1="/')
+
+// Every page points at its files by a path from its own folder (../assets/...),
+// so the same file works on a web address and when opened from a folder.
+const rel = (html, route) => {
+  const up = route === "/" ? "./" : "../".repeat(route.split("/").filter(Boolean).length)
+  return html
+    .replace(/(<(?:script|img|video|source|link)\b[^>]*?\s(?:src|poster|href)=")\/(?!\/)([^"]*")/g, (m, a, b) =>
+      /rel="(?:canonical|alternate)"/.test(m) ? m : `${a}${up}${b}`)
+    .replace(/\b(poster|src)="\/(?!\/)/g, `$1="${up}`)
+    .replace(/url\((["']?)\/(?!\/)/g, `url($1${up}`)
+}
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
 // Remove the shell's site-wide tags so each page carries only its own.
@@ -42,9 +60,12 @@ for (const route of ROUTES) {
       : "",
   ].join("\n    ")
 
-  const out = shell
-    .replace("</head>", () => `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', () => `<div id="root">${page.html}</div>`)
+  const out = rel(
+    shell
+      .replace("</head>", () => `    ${head}\n  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root">${page.html}</div>`),
+    route,
+  )
 
   const dir = path.join(dist, route)
   await mkdir(dir, { recursive: true })

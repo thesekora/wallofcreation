@@ -266,7 +266,7 @@ export default function Layout() {
               </nav>
             </div>
             <div className="lp-menu__foot">
-              <a className="lp-ul" href="mailto:hello@wallofcreation.com">hello@wallofcreation.com</a>
+              <a className="lp-ul" href="mailto:info@wallofcreation.com">info@wallofcreation.com</a>
               <span>Based in India, working worldwide.</span>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function Layout() {
 
           {!isSekora && (
             <footer className="lp-footer">
-              <section className="lp-footer__band" style={{ backgroundImage: 'url(/img/v2/band.webp)' }} data-cursor-color="#E4572E">
+              <section className="lp-footer__band" data-cursor-color="#E4572E">
                 <div className="lp-footer__shade" />
                 <div className="lp-wrap lp-footer__grid">
                   <div>
@@ -320,7 +320,7 @@ export default function Layout() {
                   <div className="lp-footer__info">
                     <div>
                       <p>Enquiries</p>
-                      <a className="lp-ul" href="mailto:hello@wallofcreation.com">hello@wallofcreation.com</a>
+                      <a className="lp-ul" href="mailto:info@wallofcreation.com">info@wallofcreation.com</a>
                     </div>
                     <div>
                       <p>The Walls</p>

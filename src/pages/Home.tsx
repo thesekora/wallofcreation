@@ -28,7 +28,7 @@ const FAQ = [
 export default function Home() {
   useSeo({
     raw: true,
-    title: 'Wall of Creation: Design, Marketing, Technology & Finance, India',
+    title: 'Wall of Creation: Design, Marketing, Tech & Finance in India',
     description:
       'Design, marketing, events, web, product, finance and IT services from Wall of Creation. Based in India, working worldwide. One wall, many possibilities.',
     path: '/',
